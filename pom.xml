@@ -7,9 +7,9 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>in.javahome</groupId>
+    <groupId>in.javaHome</groupId>
     <artifactId>myweb</artifactId>
-    <version>8.8.7</version>
+    <version>8.8.6</version>
     <packaging>war</packaging>
 
     <name>Java Home myweb</name>
