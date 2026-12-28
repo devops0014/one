@@ -1286,7 +1286,7 @@
             <div class="container">
                 <div class="newsletter-wrap">
                     <div class="text">
-                        <h3 id="news-title">Thanks for Trusting US</h3>
+                        <h3 id="news-title">Stay Connect with US</h3>
                         <p>Get exclusive offers, early access & new arrivals</p>
                     </div>
                     <form id="newsletterForm" onsubmit="return false;">
