@@ -63,7 +63,7 @@ html[data-theme="dark"] .toast{background:#f0f2f4;color:#171a20}
 </style>
 </head>
 <body>
-<div class="announcement">A LITTLE SOMETHING EXTRA — <b>FREE SHIPPING</b> ON YOUR FIRST ORDER</div>
+<div class="announcement">A LITTLE SOMETHING EXTRA for all — <b>FREE SHIPPING</b> ON YOUR FIRST ORDER</div>
 <header><div class="container header">
 <button class="icon-btn menu" id="menuToggle" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
 <a class="brand" href="#top"><i class="fa-solid fa-n"></i><span>Nexus<em>Shop.</em></span></a>
