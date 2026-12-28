@@ -355,7 +355,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+            background: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=90') center/cover no-repeat;
             opacity: 0.35;
             z-index: 0;
         }
@@ -1116,6 +1116,135 @@
                 font-size: 13px;
             }
         }
+    
+        /* ========== PREMIUM VISUAL REFINEMENTS ========== */
+        :root {
+            --bg: #f7f6f2;
+            --bg-card: #ffffff;
+            --primary: #172b3a;
+            --primary-light: #244457;
+            --accent: #d97757;
+            --accent-light: #f8e5dc;
+            --accent-dark: #bd5c3e;
+            --muted: #657786;
+            --muted-light: #9aa8b2;
+            --surface: #eeefeb;
+            --success: #168477;
+            --warning: #f2c879;
+            --shadow: 0 10px 32px rgba(23, 43, 58, .07);
+            --shadow-hover: 0 20px 48px rgba(23, 43, 58, .14);
+        }
+        body { background: var(--bg); }
+        header { box-shadow: 0 6px 24px rgba(23,43,58,.045); }
+        .brand { letter-spacing: -.8px; }
+        .brand i { color: var(--accent); }
+        .hero {
+            min-height: 520px;
+            margin: 22px 24px 0;
+            border-radius: 24px;
+            background: linear-gradient(110deg, rgba(13,29,42,.94) 0%, rgba(19,43,57,.82) 48%, rgba(19,43,57,.20) 100%);
+            box-shadow: 0 22px 55px rgba(23,43,58,.15);
+        }
+        .hero::before {
+            background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1800&q=90');
+            background-position: center 48%;
+            opacity: .78;
+            filter: saturate(.88);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(13,29,42,.55), transparent 85%);
+            pointer-events: none;
+        }
+        .hero .container { z-index: 2; }
+        .hero .badge {
+            background: rgba(248,229,220,.16);
+            border: 1px solid rgba(255,255,255,.20);
+            color: #ffd6c5;
+            padding: 8px 16px;
+        }
+        .hero h1 {
+            max-width: 680px;
+            font-size: clamp(38px, 5vw, 60px);
+            line-height: 1.08;
+            letter-spacing: -1.8px;
+            text-shadow: 0 3px 24px rgba(0,0,0,.16);
+        }
+        .hero p { max-width: 550px; font-size: 17px; color: rgba(255,255,255,.88); }
+        .btn { border-radius: 999px; font-weight: 700; }
+        .btn-primary { box-shadow: 0 8px 22px rgba(217,119,87,.25); }
+        .section { padding-top: 66px; padding-bottom: 66px; }
+        .section-header .title-group h2 { font-size: clamp(25px, 3vw, 32px); letter-spacing: -.8px; }
+        .cat-card {
+            border: 1px solid rgba(23,43,58,.055);
+            box-shadow: 0 8px 24px rgba(23,43,58,.045);
+            padding: 27px 16px;
+        }
+        .cat-card .icon-wrap {
+            background: #f8e5dc;
+            color: #bd5c3e;
+        }
+        .cat-card:nth-child(2n) .icon-wrap { background: #e4f0ed; color: #168477; }
+        .cat-card:nth-child(3n) .icon-wrap { background: #edf0f7; color: #536b91; }
+        .products-grid { gap: 22px; }
+        .product-card {
+            border: 1px solid rgba(23,43,58,.07);
+            border-radius: 20px;
+            box-shadow: 0 8px 26px rgba(23,43,58,.055);
+        }
+        .product-card:hover { border-color: rgba(217,119,87,.38); }
+        .product-card .img-wrap { aspect-ratio: 4 / 4.35; background: #f0efeb; }
+        .product-card .img-wrap img { padding: 10px; mix-blend-mode: multiply; }
+        .product-card .badge { background: #168477; }
+        .product-card .badge.sale { background: #f2c879; color: #172b3a; }
+        .product-card .body { padding: 18px 18px 14px; gap: 8px; }
+        .product-card .body .category-tag { color: #168477; letter-spacing: .8px; }
+        .product-card .body .price { color: #172b3a; }
+        .product-card .footer .add-btn {
+            background: #172b3a;
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .product-card .footer .add-btn:hover { background: #168477; }
+        .deal-wrap {
+            border: 1px solid rgba(23,43,58,.07);
+            border-radius: 24px;
+            box-shadow: 0 14px 38px rgba(23,43,58,.07);
+        }
+        .deal-wrap .deal-img { min-height: 360px; }
+        .deal-wrap .deal-content h3 { letter-spacing: -.8px; }
+        .timer-box { background: #172b3a; border: 1px solid rgba(255,255,255,.08); }
+        .testimonial-card {
+            border: 1px solid rgba(23,43,58,.06);
+            border-radius: 20px;
+        }
+        .newsletter-wrap {
+            border-radius: 24px;
+            background: linear-gradient(125deg, #172b3a 0%, #244e58 100%);
+            box-shadow: 0 18px 44px rgba(23,43,58,.14);
+        }
+        .newsletter-wrap form .btn { background: #d97757; border-color: #d97757; }
+        footer { background: #132635; color: #c0cbd1; border-top: 0; }
+        .footer-grid .brand, .footer-grid .col h5 { color: #fff; }
+        .footer-grid .brand-col p, .footer-grid .col ul li a { color: #aab9c2; }
+        .footer-grid .brand-col .socials a { background: rgba(255,255,255,.09); color: #e7eef1; }
+        .footer-bottom { border-color: rgba(255,255,255,.12); color: #91a3ad; }
+        :focus-visible { outline: 3px solid rgba(22,132,119,.55); outline-offset: 3px; }
+        @media (max-width: 768px) {
+            .hero { min-height: 390px; border-radius: 18px; }
+            .hero::before { background-position: 60% center; }
+            .hero h1 { font-size: clamp(32px, 8vw, 44px); }
+            .section { padding-top: 44px; padding-bottom: 44px; }
+            .products-grid { gap: 14px; }
+        }
+        @media (max-width: 480px) {
+            .hero { margin: 10px 10px 0; min-height: 350px; }
+            .hero h1 { font-size: 32px; }
+            .product-card .img-wrap { aspect-ratio: 1 / 1.08; }
+        }
+
     </style>
 </head>
 
@@ -1372,22 +1501,22 @@
                 img: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=600&q=80',
                 category: 'Laptops' },
             { id: 3, title: 'Apple Watch Series 8', price: 349, oldPrice: 399, rating: 5, reviews: 214, badge: 'Sale',
-                img: 'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=600&q=80',
+                img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=85',
                 category: 'Accessories' },
             { id: 4, title: 'Nike Air Max 270', price: 150, rating: 4, reviews: 53, badge: '',
-                img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80',
+                img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85',
                 category: 'Footwear' },
             { id: 5, title: 'Sony A7 IV Camera', price: 2499, rating: 5, reviews: 42, badge: 'New',
-                img: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=600&q=80',
+                img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=85',
                 category: 'Gadgets' },
             { id: 6, title: 'Chanel No. 5', price: 120, rating: 5, reviews: 189, badge: '',
-                img: 'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=600&q=80',
+                img: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=85',
                 category: 'Accessories' },
             { id: 7, title: 'Travel Backpack', price: 79, oldPrice: 99, rating: 4, reviews: 67, badge: 'Sale',
-                img: 'https://images.unsplash.com/photo-1551232864-3f0890e580d9?auto=format&fit=crop&w=600&q=80',
+                img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85',
                 category: 'Accessories' },
             { id: 8, title: 'Sony WH-1000XM5', price: 399, rating: 5, reviews: 156, badge: '',
-                img: 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80',
+                img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85',
                 category: 'Gadgets' }
         ];
 
