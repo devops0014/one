@@ -1,4 +1,252 @@
-hello buddy
-this is automation work with jenkins 
-we are implementing webhooks for making automation
-thanks 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f8ff" />
+  <meta name="description" content="Professional portfolio for an IT infrastructure and cloud support engineer." />
+  <title>Your Name | IT Infrastructure & Cloud</title>
+  <style>
+    :root {
+      --navy: #10234b;
+      --blue: #2563eb;
+      --blue-dark: #1747b5;
+      --sky: #eaf2ff;
+      --ink: #1c2b45;
+      --muted: #64748b;
+      --line: #dce6f5;
+      --white: #fff;
+      --shadow: 0 18px 55px rgba(30, 64, 120, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #f7faff;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(220,230,245,.8);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--navy); font-weight: 800; font-size: 1.15rem; letter-spacing: -.04em; }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #52627c; font-size: .92rem; font-weight: 600; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--navy); background: white; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border: 1px solid var(--blue); border-radius: 10px; padding: 11px 18px;
+      background: var(--blue); color: white; font-weight: 700; font-size: .92rem;
+      box-shadow: 0 8px 20px rgba(37,99,235,.18); transition: .2s ease;
+    }
+    .button:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .button.secondary { background: white; color: var(--blue); box-shadow: none; }
+    .button.secondary:hover { background: var(--sky); }
+    .hero { position: relative; overflow: hidden; padding: 104px 0 96px; background: linear-gradient(135deg,#f8fbff 0%,#edf4ff 58%,#e4efff 100%); }
+    .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 430px; height: 430px; right: -120px; top: -190px; border: 1px solid rgba(37,99,235,.14); box-shadow: 0 0 0 45px rgba(37,99,235,.035),0 0 0 90px rgba(37,99,235,.025); }
+    .hero::after { width: 240px; height: 240px; right: 12%; bottom: -190px; background: rgba(37,99,235,.06); }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 70px; position: relative; z-index: 1; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue); background: white; border: 1px solid #d8e6ff; border-radius: 999px; padding: 6px 12px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 0 4px #dcfce7; }
+    h1 { margin: 22px 0 18px; color: var(--navy); font-size: clamp(2.7rem,6vw,4.8rem); line-height: 1.06; letter-spacing: -.065em; }
+    h1 span { color: var(--blue); }
+    .hero-copy { max-width: 620px; color: #586982; font-size: 1.12rem; margin: 0 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-card { background: rgba(255,255,255,.88); border: 1px solid white; border-radius: 24px; padding: 28px; box-shadow: var(--shadow); transform: rotate(2deg); }
+    .profile-mark { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 20px; color: white; background: linear-gradient(145deg,#3478f6,#1747b5); font-size: 1.7rem; font-weight: 800; margin-bottom: 22px; box-shadow: 0 12px 24px rgba(37,99,235,.25); }
+    .hero-card h2 { margin: 0 0 6px; color: var(--navy); font-size: 1.25rem; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .mini-stat { background: #f3f7ff; padding: 13px; border-radius: 12px; }
+    .mini-stat strong { display: block; color: var(--navy); font-size: 1.1rem; }
+    .mini-stat span { color: var(--muted); font-size: .75rem; }
+    section { padding: 88px 0; }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .kicker { color: var(--blue); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    h2.section-title { color: var(--navy); font-size: clamp(2rem,4vw,2.8rem); line-height: 1.15; letter-spacing: -.045em; margin: 9px 0 12px; }
+    .section-intro { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .about-copy { color: #5b6b83; font-size: 1.02rem; }
+    .about-copy p { margin-top: 0; }
+    .highlight-list { display: grid; gap: 14px; }
+    .highlight { display: flex; align-items: flex-start; gap: 13px; padding: 17px; border: 1px solid var(--line); background: white; border-radius: 14px; }
+    .check { flex: 0 0 28px; width: 28px; height: 28px; display: grid; place-items: center; color: var(--blue); background: var(--sky); border-radius: 9px; font-weight: 900; }
+    .highlight strong { display: block; color: var(--navy); font-size: .94rem; }
+    .highlight span:last-child { color: var(--muted); font-size: .85rem; }
+    .skills-section { background: white; border-top: 1px solid #edf2fa; border-bottom: 1px solid #edf2fa; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .skill-card { border: 1px solid var(--line); border-radius: 17px; padding: 24px; background: #fff; transition: .2s ease; }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #b9d0fb; }
+    .skill-icon { width: 44px; height: 44px; display: grid; place-items: center; color: var(--blue); background: var(--sky); border-radius: 13px; font-size: 1.15rem; font-weight: 800; }
+    .skill-card h3 { color: var(--navy); margin: 16px 0 7px; font-size: 1.05rem; }
+    .skill-card p { color: var(--muted); font-size: .88rem; margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .tag { color: #31558e; background: #f0f5ff; border: 1px solid #e0eaff; padding: 5px 9px; border-radius: 7px; font-size: .75rem; font-weight: 650; }
+    .project-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .project-card { overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: white; }
+    .project-art { min-height: 150px; display: grid; place-items: center; background: linear-gradient(135deg,#eaf2ff,#d7e7ff); color: var(--blue); font-size: 2.4rem; font-weight: 800; }
+    .project-card:nth-child(2) .project-art { background: linear-gradient(135deg,#eaf7ff,#d7efff); }
+    .project-card:nth-child(3) .project-art { background: linear-gradient(135deg,#edf1ff,#dfe5ff); }
+    .project-body { padding: 21px; }
+    .project-body h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.05rem; }
+    .project-body p { color: var(--muted); font-size: .87rem; margin: 0; }
+    .project-note { margin-top: 20px; color: #718096; font-size: .82rem; }
+    .contact-section { padding-top: 30px; }
+    .contact-panel { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 42px; border-radius: 22px; background: linear-gradient(120deg,#102b60,#1e56bd); color: white; box-shadow: 0 20px 45px rgba(23,71,181,.18); }
+    .contact-panel h2 { margin: 0 0 8px; font-size: clamp(1.8rem,4vw,2.5rem); letter-spacing: -.04em; }
+    .contact-panel p { margin: 0; color: #d5e4ff; }
+    .contact-panel .button { color: var(--navy); background: white; border-color: white; box-shadow: none; white-space: nowrap; }
+    footer { padding: 26px 0; color: #718096; font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; }
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-card { max-width: 440px; transform: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .skill-grid, .project-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px,1120px); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .nav-links .button { text-align: center; }
+      .hero { padding: 76px 0 68px; }
+      section { padding: 68px 0; }
+      .skill-grid, .project-grid { grid-template-columns: 1fr; }
+      .contact-panel { padding: 30px 24px; align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home">Your<span>Portfolio.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a class="button" href="#contact">Let's connect <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">IT infrastructure &amp; cloud</span>
+          <h1>Building reliable<br /><span>digital experiences.</span></h1>
+          <p class="hero-copy">Hello, I'm <strong>Your Name</strong> — an IT infrastructure and cloud support professional interested in keeping systems secure, available, and running smoothly.</p>
+          <div class="hero-actions">
+            <a class="button" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#contact">Get in touch</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Professional profile summary">
+          <div class="profile-mark">YN</div>
+          <h2>Your Name</h2>
+          <p>Infrastructure · Cloud · Systems</p>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong>Cloud</strong><span>AWS &amp; Azure</span></div>
+            <div class="mini-stat"><strong>Systems</strong><span>Windows &amp; Linux</span></div>
+            <div class="mini-stat"><strong>Identity</strong><span>AD &amp; Entra ID</span></div>
+            <div class="mini-stat"><strong>Automation</strong><span>PowerShell &amp; CI/CD</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">A little about me</span>
+          <h2 class="section-title">Technology, teamwork<br />and dependable support.</h2>
+          <p class="section-intro">A practical approach to infrastructure operations: understand the issue, investigate methodically, and communicate clearly.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I work across IT infrastructure and system administration, with an interest in cloud platforms and modern workplace services. I enjoy troubleshooting technical issues, supporting users, and improving repeatable operational tasks through automation.</p>
+            <p>My focus is on service reliability, security fundamentals, clear documentation, and continuous learning.</p>
+          </div>
+          <div class="highlight-list">
+            <div class="highlight"><span class="check">✓</span><div><strong>Infrastructure support</strong><span>System monitoring, incident troubleshooting and operational support.</span></div></div>
+            <div class="highlight"><span class="check">✓</span><div><strong>Identity &amp; collaboration</strong><span>Active Directory, Microsoft Entra ID and Microsoft 365 fundamentals.</span></div></div>
+            <div class="highlight"><span class="check">✓</span><div><strong>Cloud &amp; automation</strong><span>Cloud administration concepts, scripting and deployment workflows.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">What I work with</span>
+          <h2 class="section-title">Skills &amp; technologies</h2>
+          <p class="section-intro">Core areas of interest across infrastructure, cloud, identity and automation.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card"><div class="skill-icon">☁</div><h3>Cloud platforms</h3><p>Cloud infrastructure concepts and virtual machine operations.</p><div class="tags"><span class="tag">AWS</span><span class="tag">Azure</span><span class="tag">EC2</span><span class="tag">Azure VMs</span></div></article>
+          <article class="skill-card"><div class="skill-icon">⌘</div><h3>Systems administration</h3><p>Windows environments, server basics and troubleshooting.</p><div class="tags"><span class="tag">Windows Server</span><span class="tag">Linux</span><span class="tag">RDP</span><span class="tag">Monitoring</span></div></article>
+          <article class="skill-card"><div class="skill-icon">◎</div><h3>Identity &amp; Microsoft 365</h3><p>User access, identity concepts and collaboration services.</p><div class="tags"><span class="tag">Active Directory</span><span class="tag">Entra ID</span><span class="tag">M365</span><span class="tag">MFA</span></div></article>
+          <article class="skill-card"><div class="skill-icon">⌁</div><h3>Networking</h3><p>Foundational network services and connectivity investigation.</p><div class="tags"><span class="tag">DNS</span><span class="tag">DHCP</span><span class="tag">TCP/IP</span><span class="tag">VPN</span></div></article>
+          <article class="skill-card"><div class="skill-icon">⌨</div><h3>Scripting &amp; automation</h3><p>Streamlining administration and repeatable operational tasks.</p><div class="tags"><span class="tag">PowerShell</span><span class="tag">Bash</span><span class="tag">Jenkins</span></div></article>
+          <article class="skill-card"><div class="skill-icon">⑂</div><h3>DevOps tools</h3><p>Version control and build/deployment workflow fundamentals.</p><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">CI/CD</span><span class="tag">Docker</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Selected work</span>
+          <h2 class="section-title">Projects &amp; learning</h2>
+          <p class="section-intro">A few example areas to showcase practical work. Replace these descriptions with your own project details and links.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card"><div class="project-art" aria-hidden="true">☁</div><div class="project-body"><h3>Cloud infrastructure lab</h3><p>Document a cloud VM setup, network configuration, access controls and troubleshooting steps.</p><div class="tags"><span class="tag">AWS / Azure</span><span class="tag">Infrastructure</span></div></div></article>
+          <article class="project-card"><div class="project-art" aria-hidden="true">⌘</div><div class="project-body"><h3>Administration automation</h3><p>Showcase scripts or repeatable procedures for routine system administration and reporting.</p><div class="tags"><span class="tag">PowerShell</span><span class="tag">Automation</span></div></div></article>
+          <article class="project-card"><div class="project-art" aria-hidden="true">⑂</div><div class="project-body"><h3>CI/CD practice pipeline</h3><p>Describe a Git-based workflow that builds, validates and delivers an application through a pipeline.</p><div class="tags"><span class="tag">GitHub</span><span class="tag">Jenkins</span></div></div></article>
+        </div>
+        <p class="project-note">Tip: add links to your GitHub repositories and screenshots when you have project details ready.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div><h2>Let's connect.</h2><p>Have an opportunity, a project, or a technical question? I'd be happy to hear from you.</p></div>
+          <a class="button" href="mailto:your.email@example.com">Email me <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner"><span>© <span id="year"></span> Your Name. All rights reserved.</span><span>Designed with clarity · Built for the web</span></div>
+  </footer>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
