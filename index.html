@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f5f8ff" />
-  <meta name="description" content="Professional portfolio for an IT infrastructure and cloud support engineer." />
+  <meta name="description" content="Explore my IT infrastructure, cloud, systems administration and automation portfolio." />
+  <meta property="og:title" content="Your Name | Cloud & Infrastructure Portfolio" />
+  <meta property="og:description" content="A modern portfolio showcasing cloud, infrastructure and automation skills." />
   <title>Your Name | IT Infrastructure & Cloud</title>
   <style>
     :root {
@@ -125,9 +127,44 @@
       .skill-grid, .project-grid { grid-template-columns: 1fr; }
       .contact-panel { padding: 30px 24px; align-items: flex-start; flex-direction: column; }
     }
+
+    :focus-visible { outline: 3px solid #7aa7ff; outline-offset: 3px; }
+    .skip-link { position:absolute; top:-60px; left:16px; z-index:30; padding:10px 14px; background:var(--navy); color:white; border-radius:8px; }
+    .skip-link:focus { top:12px; }
+    .scroll-progress { position:fixed; top:0; left:0; z-index:30; width:0; height:3px; background:linear-gradient(90deg,#60a5fa,#2563eb); }
+    .nav-links a:not(.button) { position:relative; padding:8px 0; }
+    .nav-links a.active { color:var(--blue); }
+    .nav-links a.active::after { content:""; position:absolute; left:0; right:0; bottom:1px; height:2px; border-radius:2px; background:var(--blue); }
+    .hero { isolation:isolate; }
+    .hero-grid { gap:clamp(36px,7vw,90px); }
+    .hero-card { transform:none; position:relative; border:1px solid #dce8fb; box-shadow:0 24px 70px rgba(27,70,145,.14); }
+    .hero-card::before { content:"PROFILE SNAPSHOT"; display:block; color:#7b91b3; font-size:.65rem; font-weight:800; letter-spacing:.14em; margin-bottom:18px; }
+    .mini-stat { border:1px solid #e6efff; transition:transform .2s ease,background .2s ease; }
+    .mini-stat:hover { transform:translateY(-3px); background:#eaf2ff; }
+    .skill-card,.project-card,.highlight { box-shadow:0 5px 18px rgba(28,55,100,.035); }
+    .skill-card { position:relative; overflow:hidden; }
+    .skill-card::after { content:""; position:absolute; width:90px; height:90px; right:-48px; top:-48px; border-radius:50%; background:#f0f5ff; transition:transform .25s ease; }
+    .skill-card:hover::after { transform:scale(1.5); }
+    .skill-icon { position:relative; z-index:1; }
+    .project-card { transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
+    .project-card:hover { transform:translateY(-5px); box-shadow:var(--shadow); border-color:#b9d0fb; }
+    .project-art { position:relative; overflow:hidden; }
+    .project-art::after { content:""; position:absolute; width:170px; height:170px; border:1px solid rgba(37,99,235,.12); border-radius:50%; box-shadow:0 0 0 22px rgba(37,99,235,.035),0 0 0 44px rgba(37,99,235,.025); }
+    .project-body { min-height:190px; }
+    .contact-panel { position:relative; overflow:hidden; }
+    .contact-panel::after { content:""; position:absolute; right:13%; top:-100px; width:260px; height:260px; border:1px solid rgba(255,255,255,.13); border-radius:50%; box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025); pointer-events:none; }
+    .contact-panel > * { position:relative; z-index:1; }
+    .back-to-top { position:fixed; right:22px; bottom:22px; z-index:9; width:46px; height:46px; display:grid; place-items:center; border:0; border-radius:14px; color:white; background:var(--blue); box-shadow:0 10px 25px rgba(37,99,235,.28); font-size:1.2rem; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(8px); transition:.2s ease; }
+    .back-to-top.visible { opacity:1; visibility:visible; transform:translateY(0); }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .55s ease,transform .55s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    @media(max-width:600px) { .back-to-top{right:15px;bottom:15px;} .project-body{min-height:0;} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;} .reveal{opacity:1;transform:none;} }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header>
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home">Your<span>Portfolio.</span></a>
@@ -141,13 +178,13 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">IT infrastructure &amp; cloud</span>
-          <h1>Building reliable<br /><span>digital experiences.</span></h1>
-          <p class="hero-copy">Hello, I'm <strong>Your Name</strong> — an IT infrastructure and cloud support professional interested in keeping systems secure, available, and running smoothly.</p>
+          <h1>Making technology work<br /><span>better, every day.</span></h1>
+          <p class="hero-copy">Hello, I'm <strong>Your Name</strong> — an IT infrastructure and cloud professional who enjoys solving technical challenges, improving reliability, and making technology easier for people to use.</p>
           <div class="hero-actions">
             <a class="button" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
             <a class="button secondary" href="#contact">Get in touch</a>
@@ -211,7 +248,7 @@
         <div class="section-head">
           <span class="kicker">Selected work</span>
           <h2 class="section-title">Projects &amp; learning</h2>
-          <p class="section-intro">A few example areas to showcase practical work. Replace these descriptions with your own project details and links.</p>
+          <p class="section-intro">A snapshot of the kinds of technical work I enjoy. Each project can be expanded with real outcomes, screenshots, and repository links.</p>
         </div>
         <div class="project-grid">
           <article class="project-card"><div class="project-art" aria-hidden="true">☁</div><div class="project-body"><h3>Cloud infrastructure lab</h3><p>Document a cloud VM setup, network configuration, access controls and troubleshooting steps.</p><div class="tags"><span class="tag">AWS / Azure</span><span class="tag">Infrastructure</span></div></div></article>
@@ -235,17 +272,52 @@
   <footer>
     <div class="container footer-inner"><span>© <span id="year"></span> Your Name. All rights reserved.</span><span>Designed with clarity · Built for the web</span></div>
   </footer>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
+    const progress = document.getElementById('scrollProgress');
+    const backToTop = document.getElementById('backToTop');
+    const navAnchors = [...navLinks.querySelectorAll('a[href^="#"]')];
+    const sections = [...document.querySelectorAll('main section[id]')];
     menuToggle.addEventListener('click', () => {
       const isOpen = navLinks.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.textContent = isOpen ? 'Close' : 'Menu';
     });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navAnchors.forEach(link => link.addEventListener('click', () => {
       navLinks.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = 'Menu';
     }));
+    const updateScrollUI = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (scrollable > 0 ? window.scrollY / scrollable * 100 : 0) + '%';
+      backToTop.classList.toggle('visible', window.scrollY > 500);
+    };
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.section-head,.about-copy,.highlight,.skill-card,.project-card,.contact-panel').forEach(el => {
+        el.classList.add('reveal');
+        revealObserver.observe(el);
+      });
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) navAnchors.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id));
+        });
+      }, { rootMargin: '-25% 0px -60% 0px' });
+      sections.forEach(section => sectionObserver.observe(section));
+    }
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
